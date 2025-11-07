@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:System="clr-namespace:System;assembly=System.Runtime"
+             x:Class="Elton_Silva_Ag13_DS_II.MainPage"
+             Title="Cadastro de Perfil"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="15">
+
+            <!-- Título Personalizado -->
+            <Label Text="Hotel Maui: Cadastro de Hóspedes"
+                   FontSize="Title"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0, 10, 0, 20"
+                   TextColor="{AppThemeBinding Light=DarkBlue, Dark=LightBlue}"/>
+
+            <!-- 1. Nome (Entry ) -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 10" Padding="10">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Nome Completo:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Entry Placeholder="Digite seu nome" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 2. Data de Nascimento (DatePicker) -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 10" Padding="10">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Data de Nascimento:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <DatePicker Format="D" TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                MinimumDate="1/1/1900" MaximumDate="{x:Static System:DateTime.Today}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 3. Gênero (Picker) -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 10" Padding="10">
+                    <VerticalStackLayout Spacing="5">
+                    <Label Text="Gênero:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Picker Title="Selecione o Gênero" TextColor="{AppThemeBinding Light=Black, Dark=White}">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Feminino</x:String>
+                                <x:String>Masculino</x:String>
+                                <x:String>Não Binário</x:String>
+                                <x:String>Prefiro Não Informar</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 4. Idade (Stepper) -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 10" Padding="10">
+                        <VerticalStackLayout Spacing="5">
+                    <Label Text="Idade:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label x:Name="AgeLabel" Text="25" FontSize="Medium" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                        <Stepper x:Name="AgeStepper" Grid.Column="1" Minimum="0" Maximum="120" Increment="1" Value="25" ValueChanged="OnAgeStepperValueChanged"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Botão de Ação Salvar Perfil-->
+            <Button Text="Salvar Perfil"
+                    Clicked="OnSaveProfileClicked"
+                    BackgroundColor="DarkGreen"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Margin="0, 10, 0, 0"/>
+
+
+            <!-- Botão para a tela Sobre -->
+            <Button x:Name="AboutBtn"
+                    Text="Sobre o Aplicativo"
+                    Clicked="OnAboutClicked"
+                    BackgroundColor="Gray"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Margin="0, 20, 0, 0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

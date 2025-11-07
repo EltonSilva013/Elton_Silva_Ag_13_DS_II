@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Elton_Silva_Ag13_DS_II.Pages"
+             x:Class="Elton_Silva_Ag13_DS_II.Pages.QuartoPage"
+             Title="Seleção de Quarto e Diária"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Título -->
+            <Label Text="Escolha sua Hospedagem"
+                   FontSize="Title"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light=DarkBlue, Dark=LightBlue}"/>
+
+            <!-- Seleção de Quarto -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 10" Padding="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Tipo de Quarto:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Picker x:Name="QuartoPicker"
+                            Title="Selecione o Quarto"
+                            ItemDisplayBinding="{Binding Descricao}"
+                            SelectedIndexChanged="OnQuartoPickerSelectedIndexChanged"
+                            TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Datas da Diária -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 10" Padding="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Período da Hospedagem:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Check-in:" FontSize="Small" TextColor="Gray"/>
+                        <DatePicker x:Name="DataEntradaPicker"
+                                    Format="D"
+                                    DateSelected="OnDateChanged"
+                                    TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Check-out:" FontSize="Small" TextColor="Gray"/>
+                        <DatePicker x:Name="DataSaidaPicker"
+                                    Format="D"
+                                    DateSelected="OnDateChanged"
+                                    TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    </VerticalStackLayout>
+                    <Label x:Name="DiasLabel" Text="Total de Dias: 0" FontSize="Small" HorizontalOptions="End" TextColor="Gray"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Quantidade de Hóspedes -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 10" Padding="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Hóspedes:" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    
+                    <!-- Adultos -->
+                    <Grid ColumnDefinitions="*, Auto, Auto">
+                        <Label Text="Adultos:" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                        <Stepper x:Name="AdultosStepper"
+                                 Grid.Column="1"
+                                 Minimum="1"
+                                 Maximum="10"
+                                 Value="1"
+                                 ValueChanged="OnHospedesChanged"/>
+                        <Label x:Name="AdultosLabel"
+                               Grid.Column="2"
+                               Text="1"
+                               VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    </Grid>
+
+                    <!-- Crianças -->
+                    <Grid ColumnDefinitions="*, Auto, Auto">
+                        <Label Text="Crianças:" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                        <Stepper x:Name="CriancasStepper"
+                                 Grid.Column="1"
+                                 Minimum="0"
+                                 Maximum="10"
+                                 Value="0"
+                                 ValueChanged="OnHospedesChanged"/>
+                        <Label x:Name="CriancasLabel"
+                               Grid.Column="2"
+                               Text="0"
+                               VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Valor Total da Diária -->
+            <Border Stroke="DarkGreen" StrokeShape="RoundRectangle 10" Padding="15" BackgroundColor="#E8F5E9">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Valor Total da Diária:"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           TextColor="DarkGreen"/>
+                    <Label x:Name="ValorTotalLabel"
+                           Text="R$ 0,00"
+                           FontSize="Large"
+                           FontAttributes="Bold"
+                           TextColor="DarkGreen"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botão de Contratar -->
+            <Button Text="Contratar Hospedagem"
+                    Clicked="OnContratarClicked"
+                    BackgroundColor="DarkGreen"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Margin="0, 10, 0, 0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

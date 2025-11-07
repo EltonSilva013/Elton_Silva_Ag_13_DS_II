@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Elton_Silva_Ag13_DS_II.Pages.HospedagemContratada"
+    Title="Hospedagem Contratada">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label 
+            Text="Hospedagem contratada com sucesso!"
+            FontSize="22"
+            HorizontalOptions="Center"
+            TextColor="Black" />
+
+        <Label
+            Text="Aqui você pode visualizar os detalhes da hospedagem, status e datas."
+            FontSize="16"
+            TextColor="Gray"
+            HorizontalOptions="Center" />
+
+        <Button
+            Text="Voltar"
+            Clicked="OnVoltarClicked"
+            HorizontalOptions="Center" />
+    </VerticalStackLayout>
+
+</ContentPage>
