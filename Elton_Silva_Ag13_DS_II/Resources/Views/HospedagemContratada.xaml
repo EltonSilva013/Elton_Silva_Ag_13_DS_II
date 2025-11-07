@@ -11,7 +11,7 @@
             Text="Hospedagem contratada com sucesso!"
             FontSize="22"
             HorizontalOptions="Center"
-            TextColor="Black" />
+            TextColor="Yellow" />
 
         <Label
             Text="Aqui você pode visualizar os detalhes da hospedagem, status e datas."
